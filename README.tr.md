@@ -121,6 +121,7 @@ Steam'de kısayolun **Properties** bölümünü aç:
 - **1080p:** VM ekranı varsayılan olarak 1280×800, oyun bundan büyüğünü sunmuyor. Launcher'da **Settings → Display → Window size**'ı değiştir, yeniden başlat, sonra oyunda çözünürlüğü seç.
 - **Güncellemeler:** oyunu başka yerde Heroic'ten güncellersen, wrapper bir sonraki Play'de VM'deki kopyayı da günceller. İlerleme çubuğu çıkmaz, bekle.
 - **Epic oturumu düştüyse:** VM'de Heroic'i açıp tekrar giriş yap.
+- **SteamOS güncellemesinden sonra Legendary `BrokenPipeError` hatası:** Python 3.14, Linux'ta varsayılan multiprocessing yöntemini `forkserver` olarak değiştirdi. `~/rl-wrap.log` içinde Legendary'nin log kuyruğu oluşturulurken `multiprocessing/resource_tracker.py` hatası görünüyorsa [5. adımdaki](#5-wrapper-ve-steam-kısayolu) indirme komutuyla `~/bin/rl-wrap.sh` dosyasını yenile. Wrapper, Heroic'in içindeki Legendary zipapp'ini `fork` ile çalıştırır ve yalnızca bu işlem için `LD_PRELOAD`/`LD_LIBRARY_PATH` değişkenlerini kaldırır. Bu çözümün Python 3.14.3 kullanılan bir kurulumda oyunu yeniden başlattığı doğrulandı; resource tracker'ın Steam altında neden kapandığı henüz kesinleşmedi. Ayrı bir Python yardımcı dosyası veya FEX'i yeniden derlemek gerekmez.
 
 ## Yapma
 

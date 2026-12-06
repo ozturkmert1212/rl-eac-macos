@@ -121,6 +121,7 @@ In Steam, open the shortcut's **Properties**:
 - **1080p:** the VM screen is 1280×800 by default, so the game offers nothing bigger. Change **Settings → Display → Window size** in the launcher, restart it, and then set the resolution in game.
 - **Updates:** if you update the game in Heroic elsewhere, the wrapper updates the VM copy on the next Play. There is no progress bar, so wait.
 - **Epic login expired:** open Heroic in the VM and log in again.
+- **Legendary `BrokenPipeError` after a SteamOS update:** Python 3.14 changed Linux's default multiprocessing start method to `forkserver`. If `~/rl-wrap.log` shows a crash in `multiprocessing/resource_tracker.py` while creating Legendary's logging queue, refresh `~/bin/rl-wrap.sh` with the download command in [step 5](#5-wrapper-and-steam-shortcut). The wrapper runs Heroic's bundled Legendary zipapp with `fork` and clears `LD_PRELOAD`/`LD_LIBRARY_PATH` for that process only. This workaround restored launch on a reported Python 3.14.3 setup; the exact reason the resource tracker exits under Steam is not yet isolated. No separate Python helper or FEX rebuild is needed.
 
 ## Do not
 
